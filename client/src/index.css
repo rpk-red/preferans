@@ -1,0 +1,332 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  background: radial-gradient(circle at top, #1c2538 0%, #0f111a 100%);
+  color: #f6f8ff;
+}
+
+body,
+html {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.app {
+  width: min(1100px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  background: rgba(12, 18, 32, 0.7);
+  border-radius: 12px;
+  padding: 16px 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.app__header p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #b4c1ff;
+}
+
+.status-panel {
+  background: rgba(12, 18, 32, 0.7);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-panel p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.info {
+  margin: 0;
+  background: rgba(12, 18, 32, 0.7);
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  background: rgba(12, 18, 32, 0.75);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(91, 107, 161, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #f6f8ff;
+}
+
+.panel.players ul,
+.panel.scoreboard ul,
+.panel.messages ul,
+.panel.bidding .history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel.players li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(18, 28, 46, 0.8);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+.panel.players li.active {
+  border-color: #7fa5ff;
+  box-shadow: 0 0 0 1px rgba(127, 165, 255, 0.4);
+}
+
+.panel.players li.bot {
+  opacity: 0.85;
+}
+
+.player-name {
+  font-weight: 600;
+}
+
+.player-status {
+  font-size: 0.85rem;
+  color: #9fb3ff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.panel .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3b5bff, #7b8cff);
+  color: white;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 10px 20px rgba(59, 91, 255, 0.3);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 24px rgba(59, 91, 255, 0.35);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+button.primary {
+  background: linear-gradient(135deg, #3bb1ff, #67d4ff);
+  box-shadow: 0 10px 18px rgba(59, 177, 255, 0.35);
+}
+
+.panel.messages ul {
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.panel.messages li {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #d7e1ff;
+  border-left: 3px solid rgba(123, 140, 255, 0.4);
+  padding-left: 8px;
+}
+
+.trick-cards {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trick-cards .card {
+  background: rgba(18, 28, 46, 0.9);
+  padding: 12px 14px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 80px;
+  border: 1px solid rgba(127, 165, 255, 0.35);
+}
+
+.trick-cards .card-face {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.trick-cards .card-owner {
+  font-size: 0.85rem;
+  color: #9fb3ff;
+}
+
+.hand-panel {
+  background: rgba(12, 18, 32, 0.75);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid rgba(91, 107, 161, 0.25);
+}
+
+.hand-3d {
+  position: relative;
+  width: 100%;
+  height: clamp(260px, 45vh, 360px);
+  border-radius: 16px;
+  border: 1px solid rgba(91, 107, 161, 0.35);
+  overflow: hidden;
+  background: radial-gradient(circle at top, rgba(18, 28, 46, 0.8), rgba(6, 9, 18, 0.9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 48px rgba(4, 7, 16, 0.55);
+}
+
+.hand-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 120%, rgba(127, 165, 255, 0.28), transparent 65%);
+}
+
+.hand-3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 14, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 24px;
+}
+
+.join-form {
+  width: min(420px, 100%);
+  background: rgba(12, 18, 32, 0.95);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid rgba(127, 165, 255, 0.4);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.45);
+}
+
+.join-form h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.join-form label,
+.join-form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.join-form input[type="text"] {
+  border-radius: 10px;
+  border: 1px solid rgba(123, 140, 255, 0.4);
+  padding: 10px 12px;
+  background: rgba(18, 28, 46, 0.9);
+  color: #f6f8ff;
+}
+
+.join-form fieldset {
+  border: 1px solid rgba(123, 140, 255, 0.3);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.join-form fieldset legend {
+  padding: 0 6px;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.radio input {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+
+  .app__header,
+  .status-panel,
+  .panel,
+  .hand-panel {
+    padding: 14px;
+  }
+
+  .hand-3d {
+    height: clamp(220px, 55vh, 320px);
+  }
+}
