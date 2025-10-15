@@ -10,7 +10,8 @@
     "preview:client": "cd client && bunx vite preview"
   },
   "dependencies": {
-    "solid-js": "^1.8.17"
+    "solid-js": "^1.8.17",
+    "three": "^0.180.0"
   },
   "devDependencies": {
     "typescript": "^5.4.0",

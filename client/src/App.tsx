@@ -1,4 +1,5 @@
 import { Component, For, Match, Show, Switch, createMemo, createSignal, onCleanup, onMount } from "solid-js";
+import Hand3D from "./components/Hand3D";
 
 const suitSymbols: Record<string, string> = {
   C: "♣",
@@ -126,6 +127,42 @@ const App: Component = () => {
       }
     }
     return new Set(state.hand.map((card) => card.code));
+  });
+
+  const handSelection = createMemo(() => {
+    const state = gameState();
+    if (state?.canDiscard) {
+      return new Set(selectedDiscards());
+    }
+    return new Set<string>();
+  });
+
+  const handMode = createMemo<"view" | "discard" | "play">(() => {
+    const state = gameState();
+    if (!state) {
+      return "view";
+    }
+    if (state.canDiscard) {
+      return "discard";
+    }
+    if (state.state === "playing") {
+      return "play";
+    }
+    return "view";
+  });
+
+  const handInteractionEnabled = createMemo(() => {
+    const state = gameState();
+    if (!state) {
+      return false;
+    }
+    if (state.canDiscard) {
+      return true;
+    }
+    if (state.state === "playing") {
+      return state.currentPlayerIndex === state.me;
+    }
+    return false;
   });
 
   const gameStatus = createMemo(() => {
@@ -398,7 +435,7 @@ const App: Component = () => {
                 <ul>
                   <For each={[0, 1, 2]}>
                     {(idx) => {
-                      const player = state.players[idx];
+                      const player = state.players?.[idx];
                       return (
                         <li classList={{ active: state.currentPlayerIndex === idx && state.state !== "waiting", bot: player?.isBot }}>
                           <div class="player-name">{player ? player.name : `Slobodno mesto ${idx + 1}`}</div>
@@ -466,7 +503,7 @@ const App: Component = () => {
               <section class="panel trick">
                 <h3>Tekući štih</h3>
                 <div class="trick-cards">
-                  <For each={state.trick}>
+                  <For each={state.trick ?? []}>
                     {(entry) => (
                       <div class="card">
                         <span class="card-face">{entry.card.rank + suitSymbols[entry.card.suit]}</span>
@@ -480,10 +517,10 @@ const App: Component = () => {
               <section class="panel scoreboard">
                 <h3>Osvojeni štihovi</h3>
                 <ul>
-                  <For each={state.players}>
+                  <For each={state.players ?? []}>
                     {(player, idx) => (
                       <li>
-                        {player?.name ?? `Igrač ${idx() + 1}`}: {state.tricksWon[idx()] ?? 0}
+                        {player?.name ?? `Igrač ${idx() + 1}`}: {state.tricksWon?.[idx()] ?? 0}
                       </li>
                     )}
                   </For>
@@ -496,7 +533,7 @@ const App: Component = () => {
               <section class="panel messages">
                 <h3>Događaji</h3>
                 <ul>
-                  <For each={state.messageLog}>
+                  <For each={state.messageLog ?? []}>
                     {(msg) => (
                       <li>{msg}</li>
                     )}
@@ -507,28 +544,20 @@ const App: Component = () => {
 
             <section class="hand-panel">
               <h3>Moja ruka</h3>
-              <div class="hand">
-                <For each={sortedHand()}>
-                  {(card) => {
-                    const isSelected = () => selectedDiscards().includes(card.code);
-                    const isPlayable = () => legalCards().has(card.code);
-                    return (
-                      <button
-                        type="button"
-                        classList={{ card: true, selected: isSelected(), blocked: state.state === "playing" && !isPlayable() }}
-                        onClick={() =>
-                          state.canDiscard ? toggleDiscard(card.code) : state.state === "playing" ? playCard(card.code) : undefined
-                        }
-                        disabled={state.state === "playing" && state.currentPlayerIndex !== state.me}
-                        title={card.label}
-                      >
-                        <span class="rank">{card.rank}</span>
-                        <span class="suit">{suitSymbols[card.suit]}</span>
-                      </button>
-                    );
-                  }}
-                </For>
-              </div>
+              <Hand3D
+                cards={sortedHand()}
+                selected={handSelection()}
+                legal={legalCards()}
+                interactionEnabled={handInteractionEnabled()}
+                mode={handMode()}
+                onCardChosen={(code) => {
+                  if (state.canDiscard) {
+                    toggleDiscard(code);
+                  } else if (state.state === "playing") {
+                    playCard(code);
+                  }
+                }}
+              />
             </section>
           </>
         )}

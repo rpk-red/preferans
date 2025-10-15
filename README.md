@@ -9,6 +9,7 @@ ploču i podršku za solo režim protiv dva računara.
 - **Multiplayer i solo režim** – svaki sto može da bude otvoren za tri igrača ili za jednog igrača protiv dva bot-a.
 - **Bun WebSocket server** – komunikacija u realnom vremenu bez Socket.IO-a, sa podrškom za ponovno spajanje klijenta.
 - **SolidJS korisnički interfejs** – pregled igrača, licitacije, talona, trenutnog štih i osvojenih štihova, uz interaktivnu ruku.
+- **3D prikaz karata** – Three.js scena raspoređuje vašu ruku u lepezast prikaz kao da držite karte, sa efektima podizanja pri izboru i nagoveštajem dozvoljenih poteza.
 - **Automatizovani botovi** – računari licitiraju, uzimaju talon, odbacuju i igraju po pojednostavljenim heuristikama.
 - **Nova podela** – odmah započnite narednu ruku kada se završi prethodna.
 
@@ -68,7 +69,8 @@ WebSocket konekciju sa istog porta 3000.
 - `server/index.ts` – Bun server sa logikom igre, botovima i upravljanjem WebSocket konekcijama.
 - `client/` – SolidJS aplikacija pokrenuta preko Vite-a.
   - `client/src/App.tsx` – glavna kontrolna tabla i korisničke interakcije.
-  - `client/src/index.css` – stilovi za tamni, futuristički izgled stola.
+  - `client/src/index.css` – stilovi za tamni, futuristički izgled stola i 3D ruke.
+  - `client/src/components/Hand3D.tsx` – Solid komponenta koja renderuje ruku u Three.js sceni i upravlja interakcijama.
   - `client/vite.config.ts` – Vite konfiguracija sa Solid pluginom i WebSocket proxy podešavanjem.
 
 ## Sledeći koraci
